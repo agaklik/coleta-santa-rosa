@@ -63,6 +63,9 @@ h1{margin:0 0 22px;font-size:clamp(2.1rem,4.9vw,3.25rem);line-height:1.06;letter
 .mascote svg{width:100%;height:100%;overflow:visible}
 .mascote .toca{pointer-events:auto;cursor:pointer}
 .mascote g{transform-box:view-box}
+.mascote{user-select:none;-webkit-user-select:none}
+.mascote.caida{z-index:4}
+#mEstrelas{opacity:0;transform-origin:565px 240px}
 #mPulo{transform-origin:560px 1250px}
 #mBraco,.iBraco{transform-origin:436px 505px}
 #mCab,.iCab{transform-origin:565px 425px}
@@ -96,16 +99,29 @@ h2{margin:0;font-size:1.75rem;line-height:1.15;letter-spacing:-.022em;font-weigh
 .nomes{margin:0 -5px;display:flex;flex-wrap:wrap}
 .nomes button{padding:3px 6px;border-radius:9px;font-size:.9375rem;line-height:1.4;text-align:left;transition:background-color .15s,color .15s,opacity .2s}
 .nomes button:active{transform:scale(.96)}
-.grande{margin:auto 0 0;font-size:clamp(1.8rem,3.9vw,2.5rem);line-height:1.1;letter-spacing:-.028em;font-weight:700;text-wrap:balance}
+.grande{margin:14px 0 0;font-size:clamp(1.8rem,3.9vw,2.5rem);line-height:1.1;letter-spacing:-.028em;font-weight:700;text-wrap:balance}
 .grande.sem{font-size:1.5rem;letter-spacing:-.018em;color:var(--cinza);font-weight:600}
 .nota{margin:8px 0 0;color:var(--cinza);font-size:.9375rem;min-height:1.47em}
-.vazio{margin:auto 0 0;color:var(--cinza)}
+.vazio{margin:8px 0 0;color:var(--cinza)}
 .tit h2{position:relative;z-index:3}.tit h2 span,h1 span{display:inline-block;transform-origin:0 0}
 .puff{position:absolute;bottom:8px;left:0;width:12px;height:12px;border-radius:50%;background:#b9b9c2;pointer-events:none}
 .cai{opacity:0}
 .painel{position:relative;isolation:isolate}
 .painel::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;opacity:0;transition:opacity .35s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--k) 13%,transparent),transparent)}
 @media(hover:hover){.painel:hover::before{opacity:1}}
+
+/* dentro do quadro do portal: sem espaço sobrando no meio e sem cabeçalho fixo */
+.dentro body{min-height:0}.dentro main.w{flex:none}.dentro .cab{position:static}
+/* guia de separação */
+.guia{margin-top:auto;padding-top:22px}
+.guia h4{margin:0 0 10px;font-size:1rem;line-height:1.3;font-weight:600}
+.guia h4 span{color:var(--k)}
+.guia ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:0;padding:10px;list-style:none;border-radius:18px;background:color-mix(in srgb,var(--k) 6%,#fff)}
+.guia li{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:12px;text-align:center;font-size:.8125rem;line-height:1.25;font-weight:500;cursor:pointer;transition:background-color .2s}
+.guia li svg{width:36px;height:36px;flex:none;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.guia li:active svg{transform:scale(.9)}
+.voa{position:fixed;left:0;top:0;width:36px;height:36px;z-index:6;pointer-events:none}
+@media(hover:hover){.guia li:hover{background:#fff}.guia li:hover svg{transform:translateY(-3px) scale(1.12)}}
 
 /* mapa */
 .mapa{margin-top:16px;background:#fff;border-radius:28px;padding:26px;text-align:left}
@@ -140,6 +156,7 @@ footer a:hover{text-decoration:underline}
 @media(pointer:coarse){.nomes button{padding:9px 8px}}
 @media(max-width:1020px){.mascote{height:116px;right:0}}
 @media(max-width:720px){
+ .nomes{display:grid;grid-template-columns:1fr 1fr}.nomes button{padding:6px;font-size:.875rem;line-height:1.3}
  .dois{grid-template-columns:1fr}.mapa{border-radius:24px;padding:20px}.mapa .info{min-height:4.4em}
  .tit{text-align:left;padding-right:96px;min-height:92px}
  .w{padding:0 16px}main.w{padding-top:26px;padding-bottom:28px}
@@ -153,6 +170,7 @@ footer a:hover{text-decoration:underline}
 @media(prefers-reduced-transparency:reduce){.cab{background:var(--fundo);backdrop-filter:none}.sug{background:#fff;backdrop-filter:none}}
 @media(prefers-contrast:more){:root{--cinza:#3a3a3f}.painel,.campo,.seg{box-shadow:0 0 0 1px #1d1d1f}}
 </style>
+<script>if(self!==top)document.documentElement.classList.add('dentro')</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -195,11 +213,12 @@ footer a:hover{text-decoration:underline}
    <g id="mOlhos"><ellipse cx="430" cy="258.700" rx="13.500" ry="23" fill="#0f1512"/><ellipse cx="424" cy="249" rx="4.600" ry="5.600" fill="#fff"/><ellipse cx="528.800" cy="265.800" rx="15.500" ry="25" fill="#0f1512"/><ellipse cx="522.500" cy="256" rx="5.200" ry="5.600" fill="#fff"/></g>
    <g class="palp" id="pE"><ellipse cx="440" cy="250" rx="26" ry="38" fill="#fcd0a4"/><path d="M415 262q25 26 50 0" fill="none" stroke="#1b1310" stroke-width="6" stroke-linecap="round"/></g>
    <g class="palp" id="pD"><ellipse cx="552" cy="257" rx="39" ry="43" fill="#fcd0a4"/><path d="M515 270q37 30 74-2" fill="none" stroke="#1b1310" stroke-width="6" stroke-linecap="round"/></g>
+   <g id="mEstrelas" fill="#ffc928" stroke="#e0a200" stroke-width="5" stroke-linejoin="round"><path d="M565 -72L576 -45L605 -43L583 -24L590 4L565 -11L541 4L547 -24L525 -43L554 -45z"/><path d="M799 332L810 359L839 361L817 380L824 408L799 393L775 408L781 380L759 361L788 359z"/><path d="M331 333L342 359L371 362L349 380L356 409L331 393L306 409L313 380L291 362L320 359z"/></g>
   </g></g>
  </g></g></svg></div>
  <div class="paineis">
-  <section class="painel s" data-t="s"><div class="topo"><svg class="bin" viewBox="0 0 52 68" aria-hidden="true"><g class="cai"><path d="M15 6h12v15H15z" fill="#d6e8ff" stroke="#6ea6ec"/><path d="M18 10h6M18 13h6M18 16h4" stroke="#6ea6ec"/></g><g class="cai"><path d="M30 3h4v4q3 2 3 5v10H27V12q0-3 3-5z" fill="#8fc4ff"/><path d="M29.500 1h5v3h-5z" fill="#0062d6"/></g><path class="corpo-bin" style="transform-box:fill-box;transform-origin:50% 100%" d="M8 18h36l-4 46q0 3-3 3H15q-3 0-3-3z" fill="currentColor"/><g class="tampa"><path d="M4 10h44q2 0 2 3v5H2v-5q0-3 2-3zM19 5h14v5H19z" fill="currentColor"/></g><use href="#ic-s" transform="translate(26 42)"/></svg><div><h3>Lixo seco</h3><p>Materiais recicláveis</p></div></div><div class="corpo" style="display:contents"></div></section>
-  <section class="painel o" data-t="o"><div class="topo"><svg class="bin" viewBox="0 0 52 68" aria-hidden="true"><g class="cai"><path d="M20 9q-7-3-7 4 1 8 5 8 2-1 4 0 5 0 5-8 0-7-7-4z" fill="#e2443b"/><path d="M20 9q0-4 3-5" stroke="#6b4423" stroke-width="1.6" fill="none"/></g><g class="cai"><path d="M28 20q-2-12 11-13 1 13-11 13z" fill="#6cc04a"/></g><path class="corpo-bin" style="transform-box:fill-box;transform-origin:50% 100%" d="M8 18h36l-4 46q0 3-3 3H15q-3 0-3-3z" fill="currentColor"/><g class="tampa"><path d="M4 10h44q2 0 2 3v5H2v-5q0-3 2-3zM19 5h14v5H19z" fill="currentColor"/></g><use href="#ic-o" transform="translate(26 42)"/></svg><div><h3>Lixo orgânico</h3><p>Resíduos úmidos e rejeitos</p></div></div><div class="corpo" style="display:contents"></div></section>
+  <section class="painel s" data-t="s"><div class="topo"><svg class="bin" viewBox="0 0 52 68" aria-hidden="true"><g class="cai"><path d="M15 6h12v15H15z" fill="#d6e8ff" stroke="#6ea6ec"/><path d="M18 10h6M18 13h6M18 16h4" stroke="#6ea6ec"/></g><g class="cai"><path d="M30 3h4v4q3 2 3 5v10H27V12q0-3 3-5z" fill="#8fc4ff"/><path d="M29.500 1h5v3h-5z" fill="#0062d6"/></g><path class="corpo-bin" style="transform-box:fill-box;transform-origin:50% 100%" d="M8 18h36l-4 46q0 3-3 3H15q-3 0-3-3z" fill="currentColor"/><g class="tampa"><path d="M4 10h44q2 0 2 3v5H2v-5q0-3 2-3zM19 5h14v5H19z" fill="currentColor"/></g><use href="#ic-s" transform="translate(26 42)"/></svg><div><h3>Lixo seco</h3><p>Materiais recicláveis</p></div></div><div class="corpo" style="display:contents"></div><div class="guia"><h4>Coloque aqui o que <span>vai para a reciclagem</span></h4><ul data-guia="s"></ul></div></section>
+  <section class="painel o" data-t="o"><div class="topo"><svg class="bin" viewBox="0 0 52 68" aria-hidden="true"><g class="cai"><path d="M20 9q-7-3-7 4 1 8 5 8 2-1 4 0 5 0 5-8 0-7-7-4z" fill="#e2443b"/><path d="M20 9q0-4 3-5" stroke="#6b4423" stroke-width="1.6" fill="none"/></g><g class="cai"><path d="M28 20q-2-12 11-13 1 13-11 13z" fill="#6cc04a"/></g><path class="corpo-bin" style="transform-box:fill-box;transform-origin:50% 100%" d="M8 18h36l-4 46q0 3-3 3H15q-3 0-3-3z" fill="currentColor"/><g class="tampa"><path d="M4 10h44q2 0 2 3v5H2v-5q0-3 2-3zM19 5h14v5H19z" fill="currentColor"/></g><use href="#ic-o" transform="translate(26 42)"/></svg><div><h3>Lixo orgânico</h3><p>Resíduos úmidos e rejeitos</p></div></div><div class="corpo" style="display:contents"></div><div class="guia"><h4>Coloque aqui o que <span>não vai para a reciclagem</span></h4><ul data-guia="o"></ul></div></section>
  </div>
  </div>
  <section class="mapa" id="mapa">
@@ -302,10 +321,22 @@ const pula=()=>an($('mPulo'),[{transform:'none'},{transform:'scale(1.05,.92)',of
 const olha=(cx,cy)=>{const q=$('mascote').getBoundingClientRect(),dx=(cx-q.left-q.width*.5)/420,dy=(cy-q.top-q.height*.2)/320,l=n=>Math.max(-1,Math.min(1,n));
  $('mOlhos').style.transform=`translate(${6+l(dx)*7}px,${l(dy)*6}px)`};
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!quadro&&!calmo.matches)olha(e.clientX,e.clientY)},{passive:true});
-const pisca=()=>{if(!document.hidden)for(const i of['pE','pD'])an($(i),[{transform:'scaleY(0)'},{transform:'scaleY(1)',offset:.4},{transform:'scaleY(1)',offset:.55},{transform:'scaleY(0)'}],{duration:210,easing:'linear'});setTimeout(pisca,Math.random()<.2?260:2200+Math.random()*2800)};
+let caindo=false,toques=0,ultToque=0;
+/* três cliques seguidos: escorrega, cai de costas, vê estrelas e se levanta */
+const cai=()=>{
+ caindo=true;toques=0;$('mascote').classList.add('caida');const T=3700;
+ an($('mPulo'),[{transform:'none',easing:'ease-in-out'},{transform:'rotate(-7deg)',offset:.05,easing:'ease-in-out'},{transform:'rotate(8deg)',offset:.11,easing:'cubic-bezier(.5,0,.9,.5)'},
+  {transform:'translate(-560px,-230px) rotate(52deg)',offset:.19,easing:'cubic-bezier(.4,0,1,.7)'},{transform:'translate(-860px,-235px) rotate(90deg)',offset:.26,easing:'ease-out'},{transform:'translate(-875px,-320px) rotate(85deg)',offset:.31,easing:'ease-in'},{transform:'translate(-880px,-235px) rotate(90deg)',offset:.36},
+  {transform:'translate(-880px,-235px) rotate(90deg)',offset:.74,easing:'ease-in-out'},{transform:'translate(-540px,-150px) rotate(42deg)',offset:.85,easing:'ease-out'},{transform:'rotate(-7deg)',offset:.93,easing:'ease-in-out'},{transform:'rotate(3deg)',offset:.97},{transform:'none'}],{duration:T,easing:'linear'});
+ gira('mBraco',[0,14,-10,18,0,6,-4,6,0,0,0],{duration:T});
+ for(const i of['pE','pD'])an($(i),[{transform:'scaleY(0)'},{transform:'scaleY(0)',offset:.24},{transform:'scaleY(1)',offset:.27},{transform:'scaleY(1)',offset:.7},{transform:'scaleY(0)',offset:.73},{transform:'scaleY(0)'}],{duration:T,easing:'linear'});
+ an($('mEstrelas'),[{opacity:0,transform:'rotate(0deg)'},{opacity:0,offset:.27},{opacity:1,offset:.32},{opacity:1,offset:.68},{opacity:0,offset:.74},{opacity:0,transform:'rotate(620deg)'}],{duration:T,easing:'linear'});
+ setTimeout(()=>{caindo=false;$('mascote').classList.remove('caida');acena()},T);
+};
+const pisca=()=>{if(!document.hidden)for(const i of caindo?[]:['pE','pD'])an($(i),[{transform:'scaleY(0)'},{transform:'scaleY(1)',offset:.4},{transform:'scaleY(1)',offset:.55},{transform:'scaleY(0)'}],{duration:210,easing:'linear'});setTimeout(pisca,Math.random()<.2?260:2200+Math.random()*2800)};
 if(!calmo.matches)setTimeout(pisca,2600);
-document.querySelectorAll('.toca').forEach(e=>e.addEventListener('click',()=>{pula();acena(120)}));
-$('mascote').addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')acena()});
+document.querySelectorAll('.toca').forEach(e=>e.addEventListener('click',()=>{if(caindo||calmo.matches)return;const t=performance.now();toques=t-ultToque<900?toques+1:1;ultToque=t;if(toques>=3)return cai();pula();acena(120)}));
+$('mascote').addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!caindo)acena()});
 
 /* mola: x vai de 0 (segunda) a 5 (sábado) e pode ser interrompida a qualquer momento */
 let x=dia-1,v=0,alvo=x,amort=1,resp=.55,entrando=false,quadro=0,antes=0,lado=1,giro=0;
@@ -367,11 +398,48 @@ const pinta=()=>{
    if(p.classList.contains('aberto'))joga(p,o)}
  });
  pintaMapa();
- if(mexe){bairro?pula():aponta()}
+ if(mexe){caindo||(bairro?pula():aponta())}
  if(mexe&&caixa.offsetHeight!==alt)an(caixa,[{height:alt+'px'},{height:caixa.offsetHeight+'px'}],{duration:460});
 };
 const verDia=d=>{dia=d;bairro=null;$('q').value='';guarda();pinta()};
 const verBairro=l=>{bairro=l;dia=proximo(l);$('q').value=l.n;guarda(l.n);fecha();vai(dia);pinta()};
+
+/* guia de separação: nome do resíduo e desenho */
+const GUIA={
+ s:[
+  ['Papéis','<path d="M8 3h11l6 6v20H8z" fill="#fff" stroke="#8a97ad" stroke-width="1.500"/><path d="M19 3v6h6" fill="#dfe6f0" stroke="#8a97ad" stroke-width="1.500"/><path d="M12 14h9M12 18h9M12 22h6" stroke="#8a97ad" stroke-width="1.600"/>'],
+  ['Jornais','<path d="M4 7h20v19H7q-3 0-3-3z" fill="#f1efe9" stroke="#77747c" stroke-width="1.500"/><path d="M24 12h4v11q0 3-3 3t-1-3z" fill="#d9d5cb" stroke="#77747c" stroke-width="1.500"/><path d="M8 11h12v3H8z" fill="#4b4a52"/><path d="M8 17h5v5H8z" fill="#a8a5ae"/><path d="M15 18h5M15 21.500h5" stroke="#77747c" stroke-width="1.500"/>'],
+  ['Papelão e caixas','<path d="M4 11l12-5 12 5v13l-12 5-12-5z" fill="#c99762"/><path d="M4 11l12 5 12-5-12-5z" fill="#e2b885"/><path d="M16 16v13l12-5V11z" fill="#b07f4b"/><path d="M10 8.500l12 5v4" stroke="#f3dcb9" stroke-width="2.600" fill="none"/>'],
+  ['Vidros','<path d="M13 2h6v7q4 2.500 4 7v12q0 2-2 2H11q-2 0-2-2V16q0-4.500 4-7z" fill="#3f9d6b"/><path d="M12.500 2h7v3h-7z" fill="#2b7a50"/><path d="M9 18h14v7H9z" fill="#eaf5ee"/><path d="M12 13v3" stroke="#a9dcc0" stroke-width="1.800" stroke-linecap="round"/>'],
+  ['Plásticos','<path d="M12 3h8v4h-8z" fill="#e2574c"/><path d="M10 8h10q5 0 5 6v13q0 3-3 3H10q-3 0-3-3V11q0-3 3-3z" fill="#f3b13c"/><path d="M19 12h2.500v7H19z" fill="#f5f5f7"/><path d="M10 21h12v5H10z" fill="#fff6e2"/>'],
+  ['Garrafas PET','<path d="M13 2h6v3h-6z" fill="#0062d6"/><path d="M13.500 6h5q0 3 3 5.500 1.500 1.500 1.500 4V28q0 2-2 2H11q-2 0-2-2V15.500q0-2.500 1.500-4 3-2.500 3-5.500z" fill="#a9d6f7"/><path d="M9 16h14v6H9z" fill="#4d9be6"/><path d="M12 26h8" stroke="#e6f4ff" stroke-width="1.800" stroke-linecap="round"/>'],
+  ['Embalagens de leite','<path d="M9 11l3-6h9l3 6v19H9z" fill="#fff" stroke="#8a97ad" stroke-width="1.500" stroke-linejoin="round"/><path d="M12 2.500h9V6h-9z" fill="#4d9be6"/><path d="M9 11h15v5H9z" fill="#4d9be6"/><path d="M16.500 18.500q4 5 0 7.500-4-2.500 0-7.500z" fill="#a9d6f7"/>'],
+  ['Embalagens de aço','<path d="M6 8v17q0 4 10 4t10-4V8z" fill="#aab1bd"/><ellipse cx="16" cy="8" rx="10" ry="4" fill="#dfe3ea" stroke="#8b929f" stroke-width="1.300"/><path d="M6 14q0 4 10 4t10-4v7q0 4-10 4T6 21z" fill="#e2574c"/>'],
+  ['Latinhas de alumínio','<path d="M10 3h12l2 4v18l-2 4H10l-2-4V7z" fill="#cfd5de"/><path d="M8 9h16v14H8z" fill="#d43f3f"/><path d="M8 19q6-7 16-6v4q-9-1-16 6z" fill="#fff"/><path d="M13 5h6" stroke="#808896" stroke-width="1.800" stroke-linecap="round"/>']],
+ o:[
+  ['Restos de comida','<path d="M17 9q-10-4-11 5 0 9 6 14 2.500 1 5 0 2.500 1 5 0 6-5 5-14-1-8-10-5z" fill="#e2443b"/><path d="M28 12q-6 1-6 5t5 6q2-6 1-11z" fill="#fff3da"/><path d="M17 9q0-4 3-6" stroke="#6b4423" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M12 6q4-3 5 2-4 1-5-2z" fill="#5cae3e"/>'],
+  ['Papel higiênico','<path d="M12 6h12v20H12z" fill="#fff" stroke="#9a9aa5" stroke-width="1.400"/><ellipse cx="11" cy="16" rx="6" ry="10" fill="#fff" stroke="#9a9aa5" stroke-width="1.400"/><ellipse cx="11" cy="16" rx="2.200" ry="4" fill="#c5a27a"/><path d="M24 6q5 2 4 10v13h-6V16" fill="#fff" stroke="#9a9aa5" stroke-width="1.400"/>'],
+  ['Papéis engordurados','<path d="M6 5l20-1 1 23-10 2-12-2z" fill="#ecd9b4" stroke="#b89a63" stroke-width="1.400" stroke-linejoin="round"/><path d="M11 11q4-3 6 1t-3 4-3-5z" fill="#c99a3f" opacity=".75"/><path d="M18 19q5-2 5 2t-5 3-3-2 3-3z" fill="#c99a3f" opacity=".75"/>'],
+  ['Guardanapos usados','<path d="M7 12l5-6 5 3 6-3 4 8-2 11-8 3-9-2-3-6z" fill="#fff" stroke="#9a9aa5" stroke-width="1.400" stroke-linejoin="round"/><path d="M12 6l3 9 8-9M15 15l-7 5M15 15l3 12M15 15l11 0" stroke="#c3c3cc" stroke-width="1.300" fill="none"/><path d="M18 19q4-1 4 2t-4 1z" fill="#e59a4c"/>'],
+  ['Folhagens','<path d="M5 26Q1 8 27 5q1 24-22 21z" fill="#5cae3e"/><path d="M4 29L21 11M10 22v-7M10 22l8 .500M15 17v-6M15 17l7 .500" stroke="#2f7d2a" stroke-width="1.600" fill="none" stroke-linecap="round"/>'],
+  ['Café em pó','<path d="M6 11h20l-4 17H10z" fill="#f2ead9" stroke="#b9a88a" stroke-width="1.400" stroke-linejoin="round"/><path d="M6 11q10-9 20 0-10 6-20 0z" fill="#5b3a24"/><circle cx="13" cy="9.500" r="1" fill="#8d6242"/><circle cx="18" cy="8.500" r="1" fill="#8d6242"/><circle cx="17" cy="11.500" r="1" fill="#8d6242"/>'],
+  ['Bitucas de cigarro','<g transform="rotate(-24 16 16)"><path d="M3 12h10v8H3z" fill="#e39a4e"/><path d="M13 12h11v8H13z" fill="#fff" stroke="#b9b9c2" stroke-width="1"/><path d="M24 12l4 1-1 3 1.500 2L24 20z" fill="#6d6d76"/></g>'],
+  ['Esponjas','<path d="M4 12h24v7H4z" fill="#3f9b58"/><path d="M4 18h24v7q0 2-2 2H6q-2 0-2-2z" fill="#f7cf3d"/><path d="M4 12q0-3 3-3h18q3 0 3 3z" fill="#56b56f"/><circle cx="10" cy="22" r="1.300" fill="#d9a91d"/><circle cx="16" cy="24" r="1.300" fill="#d9a91d"/><circle cx="22" cy="21.500" r="1.300" fill="#d9a91d"/>'],
+  ['Adesivos','<path d="M5 5h22v14l-8 8H5z" fill="#f58aa8"/><path d="M19 27v-8h8z" fill="#fde3ea"/><path d="M11 12.500q2.500-3.500 5 0 2.500-3.500 5 0 0 4-5 7-5-3-5-7z" fill="#fff"/>']]
+};
+document.querySelectorAll('[data-guia]').forEach(u=>{
+ u.innerHTML=GUIA[u.dataset.guia].map(([n,d])=>`<li><svg viewBox="0 0 32 32" aria-hidden="true">${d}</svg>${n}</li>`).join('');
+ const p=u.closest('.painel'),lix=p.querySelector('.bin');
+ /* o resíduo escolhido voa até a lixeira do card */
+ u.addEventListener('click',e=>{const li=e.target.closest('li');if(!li||calmo.matches)return;
+  const a=li.querySelector('svg'),q=a.getBoundingClientRect(),z=lix.getBoundingClientRect(),c=a.cloneNode(true);
+  if(z.bottom<60)return;
+  c.setAttribute('class','voa');document.body.append(c);
+  const x1=z.left+z.width/2-18,y1=z.top+8,xm=(q.left+x1)/2,ym=Math.min(q.top,y1)-46;
+  c.animate([{transform:`translate(${q.left}px,${q.top}px)`,easing:'cubic-bezier(.2,.7,.5,1)'},{transform:`translate(${xm}px,${ym}px) rotate(-150deg) scale(1.15)`,offset:.55,easing:'cubic-bezier(.5,0,.8,.5)'},{transform:`translate(${x1}px,${y1}px) rotate(-320deg) scale(.35)`,opacity:1,offset:.97},{transform:`translate(${x1}px,${y1}px) rotate(-330deg) scale(.3)`,opacity:0}],{duration:850}).onfinish=()=>c.remove();
+  an(p.querySelector('.tampa'),[{transform:'rotate(-24deg)'},{transform:'rotate(-62deg)',offset:.3},{transform:'rotate(-62deg)',offset:.75},{transform:p.classList.contains('aberto')?'rotate(-24deg)':'rotate(0deg)'}],{duration:1150,easing:'ease-in-out'});
+  an(p.querySelector('.corpo-bin'),[{transform:'none'},{transform:'scale(1.09,.91)',offset:.4},{transform:'none'}],{duration:320,delay:830});
+ })});
 
 /* mapa */
 const TIPO={s:'Lixo seco',o:'Lixo orgânico'};

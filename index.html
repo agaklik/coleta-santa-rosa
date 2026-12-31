@@ -41,7 +41,7 @@ h1{margin:0 0 22px;font-size:clamp(2.1rem,4.9vw,3.25rem);line-height:1.06;letter
 @keyframes surge{from{opacity:0;transform:scale(.96);filter:blur(6px)}}
 
 /* seletor de dias: caminhão e cursor usam a mesma mola */
-.semana{margin:26px auto 0;max-width:760px}
+.semana{margin:26px auto 0;max-width:700px}
 .via{height:46px;position:relative;margin:0 4px}
 .cam{position:absolute;left:0;bottom:3px;width:74px;will-change:transform}
 .roda{transform-box:fill-box;transform-origin:center}
@@ -56,6 +56,29 @@ h1{margin:0 0 22px;font-size:clamp(2.1rem,4.9vw,3.25rem);line-height:1.06;letter
 @keyframes pop{from{transform:scale(0)}}
 .pts .s{background:var(--seco)}.pts .o{background:var(--org)}
 .pts .tem{display:block}
+
+/* mascote: camadas recortadas, com articulação no ombro, no pescoço e no cabelo */
+.palco{position:relative}
+.mascote{position:absolute;right:-14px;bottom:calc(100% - 4px);height:252px;aspect-ratio:972/1264;z-index:2;pointer-events:none}
+.mascote svg{width:100%;height:100%;overflow:visible}
+.mascote .toca{pointer-events:auto;cursor:pointer}
+.mascote g{transform-box:view-box}
+#mPulo{transform-origin:560px 1250px}
+#mBraco,.iBraco{transform-origin:436px 505px}
+#mCab,.iCab{transform-origin:565px 425px}
+.iRabo{transform-origin:728px 318px}
+.iCorpo{transform-origin:560px 1250px}
+.iCorpo{animation:respira 3.6s ease-in-out infinite alternate}
+.iCab{animation:cabeca 5.2s ease-in-out infinite alternate}
+.iRabo{animation:rabo 2.3s ease-in-out infinite alternate}
+.iBraco{animation:braco 2.9s ease-in-out infinite alternate}
+@keyframes respira{from{transform:scale(1)}to{transform:scale(1.006,1.014)}}
+@keyframes cabeca{from{transform:rotate(-2deg)}to{transform:rotate(3deg)}}
+@keyframes rabo{from{transform:rotate(-5deg)}to{transform:rotate(8deg)}}
+@keyframes braco{from{transform:rotate(-2.5deg)}to{transform:rotate(3.5deg)}}
+#mOlhos{transition:transform .22s cubic-bezier(.2,.9,.3,1)}
+.palp{transform:scaleY(0)}
+#pE{transform-origin:440px 212px}#pD{transform-origin:552px 214px}
 
 .tit{margin:26px 0 16px}
 h2{margin:0;font-size:1.75rem;line-height:1.15;letter-spacing:-.022em;font-weight:700}
@@ -92,7 +115,9 @@ footer a:hover{text-decoration:underline}
 
 @media(hover:hover){.nomes button:hover{background:var(--k);color:#fff}.dia:hover{color:var(--tinta)}}
 @media(pointer:coarse){.nomes button{padding:9px 8px}}
+@media(max-width:1020px){.mascote{height:116px;right:0}}
 @media(max-width:720px){
+ .tit{text-align:left;padding-right:96px;min-height:92px}
  .w{padding:0 16px}main.w{padding-top:26px;padding-bottom:28px}
  .paineis{grid-template-columns:1fr;gap:12px}.painel{min-height:0;border-radius:24px;padding:20px}
  .grande,.vazio{margin-top:4px}
@@ -136,9 +161,22 @@ footer a:hover{text-decoration:underline}
  </div>
 
  <div class="tit" aria-live="polite"><h2 id="tit"></h2><p id="leg"></p></div>
+ <div class="palco">
+ <div class="mascote" id="mascote"><svg viewBox="0 0 972 1264" aria-hidden="true"><g id="mPulo"><g class="iCorpo">
+  <g id="mBraco"><g class="iBraco"><image href="m_braco.webp" width="972" height="1264"/></g></g>
+  <image class="toca" href="m_corpo.webp" width="972" height="1264"/>
+  <g id="mCab"><g class="iCab">
+   <g class="iRabo"><image href="m_rabo.webp" width="972" height="1264"/></g>
+   <image class="toca" href="m_cabeca.webp" width="972" height="1264"/>
+   <g id="mOlhos"><ellipse cx="430" cy="258.700" rx="13.500" ry="23" fill="#0f1512"/><ellipse cx="424" cy="249" rx="4.600" ry="5.600" fill="#fff"/><ellipse cx="528.800" cy="265.800" rx="15.500" ry="25" fill="#0f1512"/><ellipse cx="522.500" cy="256" rx="5.200" ry="5.600" fill="#fff"/></g>
+   <g class="palp" id="pE"><ellipse cx="440" cy="250" rx="26" ry="38" fill="#fcd0a4"/><path d="M415 262q25 26 50 0" fill="none" stroke="#1b1310" stroke-width="6" stroke-linecap="round"/></g>
+   <g class="palp" id="pD"><ellipse cx="552" cy="257" rx="39" ry="43" fill="#fcd0a4"/><path d="M515 270q37 30 74-2" fill="none" stroke="#1b1310" stroke-width="6" stroke-linecap="round"/></g>
+  </g></g>
+ </g></g></svg></div>
  <div class="paineis">
   <section class="painel s" data-t="s"><div class="topo"><svg class="bin" viewBox="0 0 52 68" aria-hidden="true"><g class="cai"><path d="M15 6h12v15H15z" fill="#d6e8ff" stroke="#6ea6ec"/><path d="M18 10h6M18 13h6M18 16h4" stroke="#6ea6ec"/></g><g class="cai"><path d="M30 3h4v4q3 2 3 5v10H27V12q0-3 3-5z" fill="#8fc4ff"/><path d="M29.500 1h5v3h-5z" fill="#0062d6"/></g><path class="corpo-bin" style="transform-box:fill-box;transform-origin:50% 100%" d="M8 18h36l-4 46q0 3-3 3H15q-3 0-3-3z" fill="currentColor"/><g class="tampa"><path d="M4 10h44q2 0 2 3v5H2v-5q0-3 2-3zM19 5h14v5H19z" fill="currentColor"/></g><use href="#ic-s" transform="translate(26 42)"/></svg><div><h3>Lixo seco</h3><p>Materiais recicláveis</p></div></div><div class="corpo" style="display:contents"></div></section>
   <section class="painel o" data-t="o"><div class="topo"><svg class="bin" viewBox="0 0 52 68" aria-hidden="true"><g class="cai"><path d="M20 9q-7-3-7 4 1 8 5 8 2-1 4 0 5 0 5-8 0-7-7-4z" fill="#e2443b"/><path d="M20 9q0-4 3-5" stroke="#6b4423" stroke-width="1.6" fill="none"/></g><g class="cai"><path d="M28 20q-2-12 11-13 1 13-11 13z" fill="#6cc04a"/></g><path class="corpo-bin" style="transform-box:fill-box;transform-origin:50% 100%" d="M8 18h36l-4 46q0 3-3 3H15q-3 0-3-3z" fill="currentColor"/><g class="tampa"><path d="M4 10h44q2 0 2 3v5H2v-5q0-3 2-3zM19 5h14v5H19z" fill="currentColor"/></g><use href="#ic-o" transform="translate(26 42)"/></svg><div><h3>Lixo orgânico</h3><p>Resíduos úmidos e rejeitos</p></div></div><div class="corpo" style="display:contents"></div></section>
+ </div>
  </div>
 </main>
 
@@ -207,6 +245,19 @@ const fumaca=()=>{const t=performance.now();if(calmo.matches||t-ultPuff<75||Math
  e.className='puff';$('via').prepend(e);
  e.animate([{transform:`translate(${px}px,0) scale(.35)`,opacity:.55},{transform:`translate(${px-lado*16}px,-17px) scale(1.5)`,opacity:0}],{duration:650,easing:'ease-out'}).onfinish=()=>e.remove()};
 
+/* mascote: pisca, acompanha com o olhar, aponta, acena e pula */
+const gira=(id,g,o)=>an($(id),g.map(x=>({transform:`rotate(${x}deg)`})),{easing:'ease-in-out',...o});
+const acena=(d=0)=>{gira('mBraco',[0,17,3,17,3,17,0],{duration:1700,delay:d});gira('mCab',[0,-5,4,-5,3,0],{duration:1700,delay:d})};
+const aponta=()=>{gira('mBraco',[0,9,-7,3,0],{duration:760});gira('mCab',[0,-4,2,0],{duration:760})};
+const pula=()=>an($('mPulo'),[{transform:'none'},{transform:'scale(1.05,.92)',offset:.18},{transform:'translateY(-110px) scale(.98,1.03)',offset:.48},{transform:'scale(1.05,.94)',offset:.78},{transform:'none'}],{duration:720,easing:'ease-in-out'});
+const olha=(cx,cy)=>{const q=$('mascote').getBoundingClientRect(),dx=(cx-q.left-q.width*.5)/420,dy=(cy-q.top-q.height*.2)/320,l=n=>Math.max(-1,Math.min(1,n));
+ $('mOlhos').style.transform=`translate(${6+l(dx)*7}px,${l(dy)*6}px)`};
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!quadro&&!calmo.matches)olha(e.clientX,e.clientY)},{passive:true});
+const pisca=()=>{if(!document.hidden)for(const i of['pE','pD'])an($(i),[{transform:'scaleY(0)'},{transform:'scaleY(1)',offset:.4},{transform:'scaleY(1)',offset:.55},{transform:'scaleY(0)'}],{duration:210,easing:'linear'});setTimeout(pisca,Math.random()<.2?260:2200+Math.random()*2800)};
+if(!calmo.matches)setTimeout(pisca,2600);
+document.querySelectorAll('.toca').forEach(e=>e.addEventListener('click',()=>{pula();acena(120)}));
+$('mascote').addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')acena()});
+
 /* mola: x vai de 0 (segunda) a 5 (sábado) e pode ser interrompida a qualquer momento */
 let x=dia-1,v=0,alvo=x,amort=1,resp=.55,entrando=false,quadro=0,antes=0,lado=1,giro=0;
 const desenha=()=>{
@@ -223,7 +274,7 @@ const passoMola=t=>{
  for(let i=0;i<4;i++){v+=(w*w*(alvo-n)-2*amort*w*v)*h;n+=v*h}
  anda(n);
  if(Math.abs(alvo-x)<.001&&Math.abs(v)<.01){x=alvo;v=0;quadro=0;entrando=false;resp=.55;desenha();return}
- desenha();fumaca();quadro=requestAnimationFrame(passoMola);
+ desenha();fumaca();{const q=$('cam').getBoundingClientRect();olha(q.left+q.width/2,q.top)}quadro=requestAnimationFrame(passoMola);
 };
 const vai=(d,vel,a=.86)=>{alvo=d-1;amort=a;if(!entrando)resp=.55;if(vel!=null)v=vel;if(calmo.matches){x=alvo;v=0;desenha();return}if(!quadro){antes=performance.now();quadro=requestAnimationFrame(passoMola)}};
 
@@ -266,6 +317,7 @@ const pinta=()=>{
    an(p.querySelector('.nota'),[{opacity:0},{opacity:1}],{delay:340+o});
    if(p.classList.contains('aberto'))joga(p,o)}
  });
+ if(mexe){bairro?pula():aponta()}
  if(mexe&&caixa.offsetHeight!==alt)an(caixa,[{height:alt+'px'},{height:caixa.offsetHeight+'px'}],{duration:460});
 };
 const verDia=d=>{dia=d;bairro=null;$('q').value='';guarda();pinta()};
@@ -327,6 +379,7 @@ if(!calmo.matches){
  an(document.querySelector('.gari'),[{transform:'translateY(-46px)'},{transform:'none',offset:.5},{transform:'translateY(-9px)',offset:.7},{transform:'none'}],{duration:900,delay:150});
  an(document.querySelector('.brasao'),[{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'none'}],{duration:800});
  sobe(document.querySelector('.busca'),420,16);sobe(seg,520,16);sobe(document.querySelector('.tit'),640,16);
+ an($('mascote'),[{opacity:0,transform:'translateY(70px) scale(.8)'},{opacity:1,transform:'translateY(-8px) scale(1.02)',offset:.65},{opacity:1,transform:'none'}],{delay:900,duration:800});acena(1750);
  paineis.forEach((p,i)=>{sobe(p,720+i*110,44);cascata(p.querySelectorAll('.nomes button'),0,900+i*110);if(p.classList.contains('aberto'))joga(p,1250+i*160)});
  const r=seg.getBoundingClientRect();x=-(r.left+90)/((r.width-8)/6)-.5;lado=1;entrando=true;resp=1.25;amort=1;
  setTimeout(()=>{if(!quadro&&entrando){antes=performance.now();quadro=requestAnimationFrame(passoMola)}},480);

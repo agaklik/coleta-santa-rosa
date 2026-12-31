@@ -107,6 +107,29 @@ h2{margin:0;font-size:1.75rem;line-height:1.15;letter-spacing:-.022em;font-weigh
 .painel::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;opacity:0;transition:opacity .35s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--k) 13%,transparent),transparent)}
 @media(hover:hover){.painel:hover::before{opacity:1}}
 
+/* mapa */
+.mapa{margin-top:16px;background:#fff;border-radius:28px;padding:26px;text-align:left}
+.mapa h3{margin:0;font-size:1.375rem;line-height:1.2;letter-spacing:-.018em;font-weight:700}
+.mapa .info{margin:5px 0 0;color:var(--cinza);min-height:2.94em;max-width:760px}
+.mapa .info b{color:var(--tinta);font-weight:600}
+.dois{display:grid;grid-template-columns:1fr 1fr;gap:20px 40px;margin-top:10px}
+.dois figure{margin:0}.dois .s{--k:var(--seco)}.dois .o{--k:var(--org)}
+.dois figcaption{font-weight:600;color:var(--k);margin-bottom:6px}
+.dois svg{width:100%;height:auto;overflow:visible}
+.area{fill:#ececf0;stroke:#fff;stroke-width:2.5;stroke-linejoin:round;cursor:pointer;outline:none;transition:fill .45s,opacity .3s}
+.area.parte{fill:var(--lista)}
+.area.cheia{fill:var(--k)}
+.dois text{font-size:14px;font-weight:600;fill:#4d4d55;text-anchor:middle;pointer-events:none;transition:fill .4s;paint-order:stroke;stroke:#ececf0;stroke-width:4px;stroke-linejoin:round}
+.dois text.cheia{fill:#fff;stroke:var(--k)}
+.contorno{fill:none;stroke:var(--tinta);stroke-width:3;stroke-linejoin:round;pointer-events:none}
+.dois text.parte{fill:var(--tinta);stroke:#fff}
+.leg{display:flex;flex-wrap:wrap;gap:6px 22px;margin:16px 0 0;padding:0;list-style:none;font-size:.875rem;color:var(--cinza)}
+.leg li{display:flex;align-items:center;gap:8px}
+.leg i{width:22px;height:14px;border-radius:4px;background:#ececf0}
+.leg .c{background:linear-gradient(90deg,var(--seco) 50%,var(--org) 50%)}
+.leg .p{background:repeating-linear-gradient(135deg,#7c7c85 0 3px,#e3e3e9 3px 7px)}
+.fonte{margin:10px 0 0;font-size:.8125rem;color:var(--cinza);max-width:820px}
+
 footer{padding:14px 0 22px;text-align:center;font-size:.875rem;color:var(--cinza)}
 footer b{display:block;color:var(--tinta);font-weight:600;font-size:.9375rem}
 footer address{font-style:normal}
@@ -117,6 +140,7 @@ footer a:hover{text-decoration:underline}
 @media(pointer:coarse){.nomes button{padding:9px 8px}}
 @media(max-width:1020px){.mascote{height:116px;right:0}}
 @media(max-width:720px){
+ .dois{grid-template-columns:1fr}.mapa{border-radius:24px;padding:20px}.mapa .info{min-height:4.4em}
  .tit{text-align:left;padding-right:96px;min-height:92px}
  .w{padding:0 16px}main.w{padding-top:26px;padding-bottom:28px}
  .paineis{grid-template-columns:1fr;gap:12px}.painel{min-height:0;border-radius:24px;padding:20px}
@@ -178,6 +202,16 @@ footer a:hover{text-decoration:underline}
   <section class="painel o" data-t="o"><div class="topo"><svg class="bin" viewBox="0 0 52 68" aria-hidden="true"><g class="cai"><path d="M20 9q-7-3-7 4 1 8 5 8 2-1 4 0 5 0 5-8 0-7-7-4z" fill="#e2443b"/><path d="M20 9q0-4 3-5" stroke="#6b4423" stroke-width="1.6" fill="none"/></g><g class="cai"><path d="M28 20q-2-12 11-13 1 13-11 13z" fill="#6cc04a"/></g><path class="corpo-bin" style="transform-box:fill-box;transform-origin:50% 100%" d="M8 18h36l-4 46q0 3-3 3H15q-3 0-3-3z" fill="currentColor"/><g class="tampa"><path d="M4 10h44q2 0 2 3v5H2v-5q0-3 2-3zM19 5h14v5H19z" fill="currentColor"/></g><use href="#ic-o" transform="translate(26 42)"/></svg><div><h3>Lixo orgânico</h3><p>Resíduos úmidos e rejeitos</p></div></div><div class="corpo" style="display:contents"></div></section>
  </div>
  </div>
+ <section class="mapa" id="mapa">
+  <h3 id="mTit"></h3><p class="info" id="mInfo" aria-live="polite"></p>
+  <div class="dois">
+   <figure class="s" data-t="s"><figcaption>Lixo seco</figcaption></figure>
+   <figure class="o" data-t="o"><figcaption>Lixo orgânico</figcaption></figure>
+  </div>
+  <ul class="leg"><li><i class="c"></i>Todas as localidades do roteiro</li><li><i class="p"></i>Só parte do bairro</li><li><i></i>Sem coleta informada neste dia</li></ul>
+  <p class="fonte" id="mFora"></p>
+  <p class="fonte">Limites dos bairros: IBGE, Censo 2022. As vilas e os loteamentos não têm limite próprio neste mapa.</p>
+ </section>
 </main>
 
 <footer><div class="w"><b>Secretaria de Meio Ambiente</b><address>Avenida Expedicionário Weber, 2983 - Cruzeiro, CEP 98789-000. Contato: <a href="tel:+555535115100">55 3511-5100</a></address></div></footer>
@@ -210,6 +244,21 @@ const LIMITES={
  'Polivalente (arredores)':'O lixo orgânico vai até a Rua Sergipe.'
 };
 /* ===== fim do roteiro ===== */
+
+/* MAPA: n = bairro oficial, v = localidades do roteiro que ficam nele, l = posição do nome, d = contorno */
+const BAIRROS=[
+ {"n":"Auxiliadora","l":[31.9,271.7],"v":["Auxiliadora","Auxiliadora II","Bom Sucesso"],"d":"M52.2 271.8L30.4 246.4L25.6 255.7L22.6 258.5L15.2 259L7.4 253.6L4 255.2L9.3 263.1L14.4 266.9L20.1 279.2L22.8 279.8L23.1 281.1L14.2 284.4L26.5 293.4L31.6 283.7L47.8 288L51.1 295.5L56.6 298.8L53.2 290.3L49.6 273.5L50.1 271.6Z"},
+ {"n":"Central","l":[260.3,124.6],"v":["Bancários","Santos","Balneária","Flores","Beatriz","Oliveira","Loteamento Vargas"],"d":"M308.4 147.9L304.8 37.5L256.5 40.5L228.3 39.4L211.8 36.8L210.9 40.3L213.3 40.7L212.5 167.4L213.5 213.4L220 209.1L268.6 208.6L268.7 203.8L281.6 203.9L281.8 208.4L318.2 208L317.4 201.5L307.9 201.5L305.7 174.1L313.5 173L310.1 149Z"},
+ {"n":"Centro","l":[154.1,184.1],"v":["Centro","Kerber","Winkelmann","Polivalente (arredores)"],"d":"M193.2 229.8L213.5 213.4L212.8 108.1L210.5 110.8L193.5 118.3L181.4 117L169.2 119.4L160.1 115.6L155.8 116.7L153.3 118.5L153 122.8L145.1 129.3L132.7 131.9L121.1 132.4L121.1 131.4L113.6 146.4L104.3 152L97.1 166.6L92.5 178.4L88.2 201.8L85.6 208.2L87.8 209.1L93.2 209.1L94 243L81.8 253.3L71.4 254L84.6 261.7L95.6 254.7L105.7 241.1L113 239L132.3 240.1L139.4 245.7L139.7 248L136.6 250.8L150.2 250.2L185.1 235.3Z"},
+ {"n":"Cruzeiro","l":[393.8,168.2],"v":["Centro de Cruzeiro","Esplanada","Nossa Senhora Aparecida","Vila Bomba","Vila Ibanês","Kontarski","Pereira","Progresso","Morada do Sol","Speroni","Waldemar Pisoni","Júlio de Oliveira","Residencial Harmonia","Cruzeiro do Sul"],"d":"M318.2 208L351.1 227.3L363.5 244.4L362.2 274.4L374 274.6L374.4 278.5L385.3 274.3L401.7 296.8L419.6 294.5L445.1 286.1L459.9 278.1L467.3 270.6L475.3 258.5L479.4 247.8L492 200.2L495.9 177L496 158L487.3 137.6L470.2 119.2L439.4 113.1L429.7 122.5L400.5 106.8L373.7 56.6L385 22.8L345.8 32.1L304.8 37.5L308.4 147.9L310.1 149L313.5 173L305.7 174.1L307.9 201.5L317.4 201.5Z"},
+ {"n":"Figueira","l":[285.0,278.6],"v":["Montese I, II e III"],"d":"M401.7 296.8L385.3 274.3L374.4 278.5L374 274.6L362.2 274.4L363.5 244.4L351.1 227.3L318.2 208L281.8 208.4L281.6 203.9L268.7 203.8L268.6 208.6L220 209.1L217.7 210.6L217.4 248.6L211.9 248.7L211.6 254.6L217.3 254.7L217.2 274.4L211.3 274.3L211.5 294L217 295.1L216.9 310.7L209.9 311.5L209.9 322.6L216.8 324.1L216.8 333L221.1 335.2L222.4 336.9L221.6 345.7L225 350.5L226.1 359.3L229.7 362.9L231.1 368L238.6 374L240.5 381.9L243.1 383.9L247.3 383.9L250.9 379.7L257.6 379.1L258.9 377.2L266.6 350.4L274.5 340.1L287.6 333.4L341.7 315Z"},
+ {"n":"Glória","l":[163.7,70.1],"v":["Vila Glória","Alto do Glória","Alto do Parque","Novo Horizonte","Aliança"],"d":"M211.8 36.8L143.2 7L125.3 5.3L120.9 114.5L121.1 132.4L132.7 131.9L145.1 129.3L153 122.8L153.3 118.5L155.8 116.7L160.1 115.6L169.2 119.4L181.4 117L193.5 118.3L210.5 110.8L212.8 108.1L213.3 40.7L210.9 40.3Z"},
+ {"n":"Industrial","l":[232.3,404.9],"v":["Distrito Industrial"],"d":"M137.8 363.4L154.9 387.7L167.8 402.5L215.5 450.7L234.7 466.4L254.6 488.3L322.6 418.1L325.1 396.5L298.2 387.1L286.8 386.8L275.6 388.4L255.8 386.8L258.9 377.2L257.6 379.1L250.9 379.7L247.3 383.9L243.1 383.9L240.5 381.9L238.6 374L231.1 368L229.7 362.9L226.1 359.3L225 350.5L221.6 345.7L222.4 336.9L221.1 335.2L213.3 329.5L208.9 327.7L200 331.2L195.4 331L192.7 328.7L187.4 328.8L185.6 324.4L182.4 323L189.2 343.8L178.5 354.3L167.5 342.4Z"},
+ {"n":"Planalto","l":[121,318],"v":["Planalto","Agrícola","Vicente Cardoso","Bela Vista"],"d":"M136.6 250.8L139.7 248L139.4 245.7L132.3 240.1L113 239L105.7 241.1L95.6 254.7L84.6 261.7L71.4 254L54.4 255.6L51.4 258.7L50.6 266.4L52.2 271.8L72 293.2L98.8 316.5L137.8 363.4L167.5 342.4L172.9 333.3L176.3 322.9L169.8 321.4L168 311.7L174.2 302.1L178.7 299.8L179 296.4L177.9 291.9L174.4 288.8L167.5 288.1L150.1 295.4L148.2 294.1L147.8 290.3L150.3 285.3L145.8 280.6L143.2 280.9L135.9 277.8L134.6 273.3L138.8 269.2L136.2 257.3Z"},
+ {"n":"Sulina","l":[55.8,215.8],"v":["Sulina","Nova Sulina","Santa Inês","Vila Nova","Jardim Petrópolis","Alto Petrópolis"],"d":"M83.7 206.7L76.5 192.4L62.1 180L42.3 148.6L32.5 175.7L22.4 231.2L27.5 242.6L52.2 271.8L50.6 266.4L51.4 258.7L54.4 255.6L81.8 253.3L94 243L93.2 209.1L87.8 209.1Z"},
+ {"n":"São Francisco","l":[185.0,278.3],"v":["São Francisco","Esperança","Ouro Verde","Tadielo","Loteamento Figueira"],"d":"M150.1 295.4L167.5 288.1L174.4 288.8L177.9 291.9L179 296.4L178.7 299.8L174.2 302.1L168 311.7L169.8 321.4L176.3 322.9L172.9 333.3L167.5 342.4L178.5 354.3L189.2 343.8L182.4 323L185.6 324.4L187.4 328.8L192.7 328.7L195.4 331L200 331.2L208.9 327.7L213.3 329.5L216.8 333L216.8 324.1L209.9 322.6L209.9 311.5L216.9 310.7L217 295.1L211.5 294L211.3 274.3L217.2 274.4L217.3 254.7L211.6 254.6L211.9 248.7L217.4 248.6L217.7 210.6L193.2 229.8L185.1 235.3L150.2 250.2L136.6 250.8L136.2 257.3L138.8 269.2L134.6 273.3L135.9 277.8L143.2 280.9L145.8 280.6L150.3 285.3L147.8 290.3L148.2 294.1Z"},
+ {"n":"Timbaúva","l":[82,124],"v":["Timbaúva","Vila Prenda","Vila Guarani"],"d":"M85.6 208.2L88.2 201.8L92.5 178.4L97.1 166.6L104.3 152L113.6 146.4L121.1 131.4L120.9 114.5L125.3 5.3L119 4L85.4 52.2L88.3 63.9L64.7 89.8L42.3 148.6L62.1 180L76.5 192.4L83.7 206.7Z"}
+];
 
 const $=i=>document.getElementById(i);
 const NOME=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
@@ -317,11 +366,50 @@ const pinta=()=>{
    an(p.querySelector('.nota'),[{opacity:0},{opacity:1}],{delay:340+o});
    if(p.classList.contains('aberto'))joga(p,o)}
  });
+ pintaMapa();
  if(mexe){bairro?pula():aponta()}
  if(mexe&&caixa.offsetHeight!==alt)an(caixa,[{height:alt+'px'},{height:caixa.offsetHeight+'px'}],{duration:460});
 };
 const verDia=d=>{dia=d;bairro=null;$('q').value='';guarda();pinta()};
 const verBairro=l=>{bairro=l;dia=proximo(l);$('q').value=l.n;guarda(l.n);fecha();vai(dia);pinta()};
+
+/* mapa */
+const TIPO={s:'Lixo seco',o:'Lixo orgânico'};
+const de=(b,t)=>b.v.map(n=>LUGARES.find(l=>l.n===n)).filter(l=>l[t].includes(dia)).map(l=>l.n);
+const figs=[...document.querySelectorAll('.dois figure')];
+figs.forEach(f=>{const t=f.dataset.t,cor=t==='s'?'#0062d6':'#1b8039',claro=t==='s'?'#cfe2fa':'#cfe8d6';
+ f.style.setProperty('--lista',`url(#lis-${t})`);
+ f.insertAdjacentHTML('beforeend',`<svg viewBox="0 0 500 496" role="group" aria-label="Mapa dos bairros, ${TIPO[t]}"><defs><pattern id="lis-${t}" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0h11v11H0z" fill="${claro}"/><path d="M0 0h4.500v11H0z" fill="${cor}" opacity=".62"/></pattern></defs>${BAIRROS.map((b,i)=>`<path class="area" tabindex="0" role="button" data-b="${i}" d="${b.d}"/>`).join('')}<path class="contorno" d=""/>${BAIRROS.map((b,i)=>b.n==='Auxiliadora'?`<text data-b="${i}" x="4" y="304" style="text-anchor:start">${b.n}</text>`:`<text data-b="${i}" x="${b.l[0]}" y="${b.l[1]+5}">${b.n}</text>`).join('')}</svg>`)});
+const areas=[...document.querySelectorAll('.area')];
+let areaFixa=null;
+const noDia=()=>dia===6?'no sábado':'na '+longo(dia);
+const infoMapa=(b,t)=>{const s=$('mInfo');s.textContent='';const neg=document.createElement('b');
+ if(b){const a=de(b,t),fora=b.v.filter(n=>!a.includes(n));neg.textContent=b.n+', '+TIPO[t].toLowerCase()+'. ';
+  s.append(neg,a.length?`Passa ${noDia()}: ${junta(a)}.`:`Sem coleta ${noDia()}.`,fora.length&&a.length?` Em outro dia ou sem dia informado: ${junta(fora)}.`:'')}
+ else if(bairro){const c=BAIRROS.find(x=>x.v.includes(bairro.n));neg.textContent=bairro.n;
+  if(!c)s.append(neg,' ainda não tem posição confirmada no mapa.');else if(c.n===bairro.n)s.append(neg,' está destacado no mapa.');else s.append(neg,` fica no bairro ${c.n}, destacado no mapa.`)}
+ else s.textContent=`${toque?'Toque em':'Passe o mouse em'} uma área para ver quais localidades são atendidas ${noDia()}.`};
+const pintaMapa=()=>{
+ areaFixa=null;const sel=bairro&&BAIRROS.find(x=>x.v.includes(bairro.n));
+ $('mTit').textContent=bairro?'Onde fica no mapa':`Áreas atendidas ${noDia()}`;
+ figs.forEach(f=>{const t=f.dataset.t;BAIRROS.forEach((b,i)=>{
+  const n=de(b,t).length,k=bairro?(b===sel?'cheia':''):!n?'':n===b.v.length?'cheia':'parte';
+  f.querySelectorAll(`[data-b="${i}"]`).forEach(e=>{e.classList.remove('cheia','parte');if(k)e.classList.add(k)});
+  f.querySelector('path[data-b="'+i+'"]').setAttribute('aria-label',`${b.n}: ${bairro?(b===sel?'bairro da localidade':''):!n?'sem coleta':k==='cheia'?'atendido':'atendido em parte'}`)})});
+ const pos=new Set(BAIRROS.flatMap(b=>b.v)),fora=LUGARES.filter(l=>!pos.has(l.n)&&(l.s.includes(dia)||l.o.includes(dia))).map(l=>l.n);
+ $('mFora').textContent=!bairro&&fora.length?`Também atendidas ${noDia()}, ainda sem posição no mapa: ${junta(fora)}.`:'';
+ document.querySelector('.leg').style.visibility=bairro?'hidden':'';document.querySelectorAll('.contorno').forEach(c=>c.setAttribute('d',''));infoMapa()};
+const foca=e=>{document.querySelectorAll('.contorno').forEach(c=>c.setAttribute('d',e?BAIRROS[e.dataset.b].d:''));infoMapa(e&&BAIRROS[e.dataset.b],e&&e.closest('figure').dataset.t)};
+areas.forEach(e=>{
+ e.addEventListener('pointerenter',x=>{if(x.pointerType==='mouse')foca(e)});
+ e.addEventListener('pointerleave',x=>{if(x.pointerType==='mouse')foca(areaFixa)});
+ const c=()=>{areaFixa=areaFixa===e?null:e;foca(areaFixa)};
+ e.addEventListener('focus',()=>{if(e.matches(':focus-visible'))foca(e)});e.addEventListener('blur',()=>foca(areaFixa));e.addEventListener('click',c);e.addEventListener('keydown',x=>{if(x.key==='Enter'||x.key===' '){x.preventDefault();c()}})});
+/* o contorno se desenha quando o mapa aparece na tela */
+const verMapa=new IntersectionObserver(v=>{if(!v.some(x=>x.isIntersecting))return;verMapa.disconnect();
+ areas.forEach(e=>{const n=e.getTotalLength(),i=+e.dataset.b;an(e,[{strokeDasharray:n,strokeDashoffset:n,stroke:'#8a8a91',fillOpacity:0},{strokeDasharray:n,strokeDashoffset:0,stroke:'#8a8a91',fillOpacity:0,offset:.6},{strokeDasharray:n,strokeDashoffset:0,stroke:'#fff',fillOpacity:1}],{duration:1500,delay:i*55,easing:'ease-in-out'})});
+ document.querySelectorAll('.dois text').forEach(e=>an(e,[{opacity:0},{opacity:1}],{duration:400,delay:1000+e.dataset.b*55}))},{threshold:.2});
+verMapa.observe($('mapa'));
 
 /* bairros nos painéis */
 document.querySelector('.paineis').addEventListener('pointerover',e=>{if(e.pointerType!=='mouse'||bairro)return;const b=e.target.closest('[data-i]'),l=b&&LUGARES[b.dataset.i];pontos(l);$('leg').textContent=l?resumo(l):dica()});

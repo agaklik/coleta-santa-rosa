@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Coleta de lixo em Santa Rosa</title>
+<meta name="claude:search" content="Página do roteiro da coleta de lixo seco e orgânico de Santa Rosa/RS. A pessoa busca o bairro ou desliza o seletor de dias, com um caminhão que acompanha, e vê em dois painéis claros o que é coletado. Visual limpo, em branco, azul e verde. Também chamada de calendário, cronograma ou itinerário da coleta de resíduos.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
+<style>
+:root{--fundo:#f5f5f7;--tinta:#1d1d1f;--cinza:#62626a;--seco:#0062d6;--org:#1b8039;--trilho:#e6e6eb}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;color-scheme:light;background:var(--fundo);color:var(--tinta);font:1.0625rem/1.47 -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+button,input{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid #0062d680;outline-offset:3px}
+svg{display:block}
+.w{width:100%;max-width:1120px;margin:0 auto;padding:0 24px}
+
+.cab{position:sticky;top:0;z-index:5;background:#f5f5f7b8;backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%)}
+.cab .w{display:flex;align-items:center;justify-content:center;gap:10px;height:56px;font-weight:600}
+.cab img{height:42px}.cab .brasao{height:44px}.cab i{width:1px;height:28px;background:#0000002e;margin:0 4px}
+
+main.w{flex:1;text-align:center;padding-top:26px;padding-bottom:20px}
+h1{margin:0 0 22px;font-size:clamp(2.1rem,4.9vw,3.25rem);line-height:1.06;letter-spacing:-.032em;font-weight:700;text-wrap:balance}
+
+.busca{position:relative;max-width:460px;margin:0 auto;z-index:4;text-align:left}
+.campo{display:flex;align-items:center;gap:10px;height:52px;padding:0 8px 0 18px;border-radius:26px;background:#fff;box-shadow:0 1px 2px #0000000f,0 6px 20px #0000000d;transition:box-shadow .25s}
+.campo:focus-within{box-shadow:0 0 0 3px #0062d6}
+.campo svg{flex:none;width:18px}
+.campo input{flex:1;height:100%;border:0;background:none;outline:0}
+.campo input::placeholder{color:var(--cinza);opacity:1}
+.campo button{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center}
+.campo button[hidden]{display:none}
+.campo button span{width:20px;height:20px;border-radius:50%;background:#8a8a91;color:#fff;display:grid;place-items:center}
+.sug{position:absolute;top:60px;left:0;right:0;margin:0;padding:6px;list-style:none;border-radius:20px;background:#ffffffd1;backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);box-shadow:0 0 0 .5px #0000001f,0 18px 50px #00000029;transform-origin:50% 0;animation:surge .28s cubic-bezier(.2,.9,.3,1)}
+.sug[hidden]{display:none}
+.sug li{padding:10px 13px;border-radius:14px;cursor:pointer;font-weight:500}
+.sug li[aria-selected=true]{background:var(--seco);color:#fff}
+.sug .nada{cursor:default;font-weight:400}
+@keyframes surge{from{opacity:0;transform:scale(.96);filter:blur(6px)}}
+
+/* seletor de dias: caminhão e cursor usam a mesma mola */
+.semana{margin:26px auto 0;max-width:760px}
+.via{height:46px;position:relative;margin:0 4px}
+.cam{position:absolute;left:0;bottom:3px;width:74px;will-change:transform}
+.roda{transform-box:fill-box;transform-origin:center}
+.seg{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:4px;border-radius:20px;background:var(--trilho);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.cursor{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/6);border-radius:16px;background:#fff;box-shadow:0 1px 2px #0000001a,0 4px 12px #0000001f;will-change:transform}
+.dia{position:relative;height:52px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:500;line-height:1.2;color:#4d4d55;transition:color .2s}
+.dia[aria-pressed=true]{color:var(--tinta);font-weight:600}
+.dia .c{display:none}
+.pts{display:flex;gap:4px;height:0;opacity:0;transform:scale(.3);transition:height .3s cubic-bezier(.2,.9,.3,1),opacity .2s,transform .3s cubic-bezier(.2,.9,.3,1)}
+.mostra .pts{height:11px;padding-top:4px;opacity:1;transform:none}
+.pts i{width:7px;height:7px;border-radius:50%;display:none}.mostra .pts .tem{animation:pop .42s calc(var(--d)*45ms) cubic-bezier(.3,1.7,.5,1) backwards}
+@keyframes pop{from{transform:scale(0)}}
+.pts .s{background:var(--seco)}.pts .o{background:var(--org)}
+.pts .tem{display:block}
+
+.tit{margin:26px 0 16px}
+h2{margin:0;font-size:1.75rem;line-height:1.15;letter-spacing:-.022em;font-weight:700}
+.tit p{margin:5px auto 0;color:var(--cinza);min-height:1.47em}
+
+.paineis{display:grid;grid-template-columns:1fr 1fr;gap:16px;text-align:left}
+.painel{--k:var(--seco);background:#fff;border-radius:28px;padding:24px 26px 26px;min-height:262px;display:flex;flex-direction:column}
+.painel.o{--k:var(--org)}
+.topo{display:flex;align-items:center;gap:13px;margin-bottom:14px}
+.topo h3{margin:0;font-size:1.1875rem;line-height:1.2;letter-spacing:-.012em;font-weight:600;color:var(--k)}
+.topo p{margin:2px 0 0;font-size:.875rem;line-height:1.3;color:var(--cinza)}
+.bin{width:42px;flex:none;color:var(--k);overflow:visible}
+.tampa{transform-origin:6px 15px;transition:transform .45s cubic-bezier(.2,.9,.3,1)}
+.painel.aberto .tampa{transform:rotate(-24deg)}
+.nomes{margin:0 -5px;display:flex;flex-wrap:wrap}
+.nomes button{padding:3px 6px;border-radius:9px;font-size:.9375rem;line-height:1.4;text-align:left;transition:background-color .15s,color .15s,opacity .2s}
+.nomes button:active{transform:scale(.96)}
+.grande{margin:auto 0 0;font-size:clamp(1.8rem,3.9vw,2.5rem);line-height:1.1;letter-spacing:-.028em;font-weight:700;text-wrap:balance}
+.grande.sem{font-size:1.5rem;letter-spacing:-.018em;color:var(--cinza);font-weight:600}
+.nota{margin:8px 0 0;color:var(--cinza);font-size:.9375rem;min-height:1.47em}
+.vazio{margin:auto 0 0;color:var(--cinza)}
+.tit h2{position:relative;z-index:3}.tit h2 span,h1 span{display:inline-block;transform-origin:0 0}
+.puff{position:absolute;bottom:8px;left:0;width:12px;height:12px;border-radius:50%;background:#b9b9c2;pointer-events:none}
+.cai{opacity:0}
+.painel{position:relative;isolation:isolate}
+.painel::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;opacity:0;transition:opacity .35s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--k) 13%,transparent),transparent)}
+@media(hover:hover){.painel:hover::before{opacity:1}}
+
+footer{padding:14px 0 22px;text-align:center;font-size:.875rem;color:var(--cinza)}
+footer b{display:block;color:var(--tinta);font-weight:600;font-size:.9375rem}
+footer address{font-style:normal}
+footer a{color:var(--seco);text-decoration:none;white-space:nowrap}
+footer a:hover{text-decoration:underline}
+
+@media(hover:hover){.nomes button:hover{background:var(--k);color:#fff}.dia:hover{color:var(--tinta)}}
+@media(pointer:coarse){.nomes button{padding:9px 8px}}
+@media(max-width:720px){
+ .w{padding:0 16px}main.w{padding-top:26px;padding-bottom:28px}
+ .paineis{grid-template-columns:1fr;gap:12px}.painel{min-height:0;border-radius:24px;padding:20px}
+ .grande,.vazio{margin-top:4px}
+ .dia .c{display:inline}.dia .l{display:none}
+ .cam{width:58px}.via{height:38px}
+ .tit p{min-height:2.94em}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-property:opacity,color,background-color!important}}
+@media(prefers-reduced-transparency:reduce){.cab{background:var(--fundo);backdrop-filter:none}.sug{background:#fff;backdrop-filter:none}}
+@media(prefers-contrast:more){:root{--cinza:#3a3a3f}.painel,.campo,.seg{box-shadow:0 0 0 1px #1d1d1f}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <g id="seta"><path d="M5 5.2H-2" stroke="#fff" stroke-width="3.2"/><path d="M-1.6 1.2v8L-7 5.2z" fill="#fff"/></g>
+ <g id="ic-s"><use href="#seta"/><use href="#seta" transform="rotate(120)"/><use href="#seta" transform="rotate(240)"/></g>
+ <g id="ic-o"><path d="M-8 8C-10-4 0-10 9-9 10 2 4 10-6 6z" fill="#fff"/><path d="M-9 10L3-3" stroke="#1b8039" stroke-width="1.8" fill="none"/></g>
+</defs></svg>
+<header class="cab"><div class="w"><img class="brasao" src="brasao.png" alt="Brasão do Município de Santa Rosa"><i></i><img class="gari" src="gari.png" alt=""><span>Cronograma coleta seletiva</span></div></header>
+
+<main class="w">
+ <h1>Que dia a coleta passa no seu bairro?</h1>
+ <div class="busca">
+  <div class="campo">
+   <svg viewBox="0 0 18 18" fill="none" stroke="#62626a" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="7.5" cy="7.5" r="5.5"/><path d="M12 12l4.5 4.5"/></svg>
+   <input id="q" type="text" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list" autocomplete="off" enterkeyhint="search" placeholder="Digite o nome do bairro" aria-label="Digite o nome do bairro">
+   <button id="limpa" type="button" aria-label="Limpar" hidden><span><svg width="8" height="8" viewBox="0 0 8 8" stroke="#fff" stroke-width="1.7" stroke-linecap="round"><path d="M1 1l6 6M7 1L1 7"/></svg></span></button>
+  </div>
+  <ul class="sug" id="sug" role="listbox" aria-label="Bairros" hidden></ul>
+ </div>
+
+ <div class="semana">
+  <div class="via" id="via"><div class="cam" id="cam"><svg viewBox="0 0 118 66" aria-hidden="true"><g id="carro">
+  <path d="M4 8h66q6 0 6 6v38H4q-3 0-3-4V14q0-6 3-6z" fill="#1c9a48"/><path d="M1 40h75v12H4q-3 0-3-4z" fill="#157a38"/>
+  <path d="M80 18h20q4 0 6 4l8 14q2 3 2 6v10H80z" fill="#fff" stroke="#c4c4cc"/><path d="M86 23h13q2 0 3 2l6 11H86z" fill="#9fd4ff"/><path d="M108 43h8v5h-8z" fill="#ffd02e"/><path d="M76 46h40v6H76z" fill="#c9cedd"/>
+  <use href="#ic-s" transform="translate(38 26) scale(1.25)"/>
+  <g class="roda"><circle cx="24" cy="54" r="10.5" fill="#0c1230"/><circle cx="24" cy="54" r="4.6" fill="#c9cedd"/><path d="M24 46v16M16 54h16" stroke="#c9cedd" stroke-width="1.6"/></g>
+  <g class="roda"><circle cx="94" cy="54" r="10.5" fill="#0c1230"/><circle cx="94" cy="54" r="4.6" fill="#c9cedd"/><path d="M94 46v16M86 54h16" stroke="#c9cedd" stroke-width="1.6"/></g>
+ </g></svg></div></div>
+  <div class="seg" id="seg" role="group" aria-label="Dias da semana"><div class="cursor" id="cursor"></div></div>
+ </div>
+
+ <div class="tit" aria-live="polite"><h2 id="tit"></h2><p id="leg"></p></div>
+ <div class="paineis">
+  <section class="painel s" data-t="s"><div class="topo"><svg class="bin" viewBox="0 0 52 68" aria-hidden="true"><g class="cai"><path d="M15 6h12v15H15z" fill="#d6e8ff" stroke="#6ea6ec"/><path d="M18 10h6M18 13h6M18 16h4" stroke="#6ea6ec"/></g><g class="cai"><path d="M30 3h4v4q3 2 3 5v10H27V12q0-3 3-5z" fill="#8fc4ff"/><path d="M29.500 1h5v3h-5z" fill="#0062d6"/></g><path class="corpo-bin" style="transform-box:fill-box;transform-origin:50% 100%" d="M8 18h36l-4 46q0 3-3 3H15q-3 0-3-3z" fill="currentColor"/><g class="tampa"><path d="M4 10h44q2 0 2 3v5H2v-5q0-3 2-3zM19 5h14v5H19z" fill="currentColor"/></g><use href="#ic-s" transform="translate(26 42)"/></svg><div><h3>Lixo seco</h3><p>Materiais recicláveis</p></div></div><div class="corpo" style="display:contents"></div></section>
+  <section class="painel o" data-t="o"><div class="topo"><svg class="bin" viewBox="0 0 52 68" aria-hidden="true"><g class="cai"><path d="M20 9q-7-3-7 4 1 8 5 8 2-1 4 0 5 0 5-8 0-7-7-4z" fill="#e2443b"/><path d="M20 9q0-4 3-5" stroke="#6b4423" stroke-width="1.6" fill="none"/></g><g class="cai"><path d="M28 20q-2-12 11-13 1 13-11 13z" fill="#6cc04a"/></g><path class="corpo-bin" style="transform-box:fill-box;transform-origin:50% 100%" d="M8 18h36l-4 46q0 3-3 3H15q-3 0-3-3z" fill="currentColor"/><g class="tampa"><path d="M4 10h44q2 0 2 3v5H2v-5q0-3 2-3zM19 5h14v5H19z" fill="currentColor"/></g><use href="#ic-o" transform="translate(26 42)"/></svg><div><h3>Lixo orgânico</h3><p>Resíduos úmidos e rejeitos</p></div></div><div class="corpo" style="display:contents"></div></section>
+ </div>
+</main>
+
+<footer><div class="w"><b>Secretaria de Meio Ambiente</b><address>Avenida Expedicionário Weber, 2983 - Cruzeiro, CEP 98789-000. Contato: <a href="tel:+555535115100">55 3511-5100</a></address></div></footer>
+
+<script>
+{
+/* ===== ROTEIRO: para mudar um dia ou um bairro, edite só este bloco =====
+   Dias: 1 segunda, 2 terça, 3 quarta, 4 quinta, 5 sexta, 6 sábado.
+   s = lixo seco, o = lixo orgânico, antes = dia em que passava antes da mudança.
+   Lista vazia [] = o folder não informa o dia para aquele bairro. */
+const ROTAS=[
+ {s:[3],o:[2,4,5],antes:{o:'sábado'},b:['Sulina','Nova Sulina','Santa Inês','Auxiliadora','Auxiliadora II','Bom Sucesso','Vila Nova','Piekala','Agrícola','Vicente Cardoso','Planalto','Kerber','Esperança','Bela Vista','Ouro Verde','Tadielo','Winkelmann','Distrito Industrial']},
+ {s:[3],o:[2,4,5],antes:{s:'sexta',o:'sábado'},b:['Sesc (imediações)','Bancários','Esplanada','Nossa Senhora Aparecida','Vila Bomba','Vila Ibanês']},
+ {s:[3],o:[],b:['São Francisco','Estádio e Abosco (arredores)']},
+ {s:[3],o:[],antes:{s:'sexta'},b:['Santos','Centro de Cruzeiro']},
+ {s:[],o:[2,4,5],antes:{o:'sábado'},b:['Loteamento Figueira','Loteamento Figueira II','Loteamento Recanto Verde','Montese I, II e III']},
+ {s:[4],o:[1,3,5],antes:{s:'sábado'},b:['Balneária','Flores','Beatriz','Oliveira','Jardim','Kontarski','Pereira','Progresso','Morada do Sol','Speroni','Waldemar Pisoni','Júlio de Oliveira','Residencial Harmonia','Cruzeiro do Sul']},
+ {s:[4],o:[1,3,5],b:['Jardim Petrópolis','Vila Prenda','Vila Guarani','Hospital Vida e Saúde (arredores)','Timbaúva','Vila Glória','Alto do Parque','Novo Horizonte','Aliança','Polivalente (arredores)','Camera (arredores)']},
+ {s:[4],o:[],antes:{s:'sábado'},b:['Cohab','Loteamento Vargas']},
+ {s:[4],o:[],b:['Alto Petrópolis','Câmara de Vereadores (arredores)','Casa da Xuxa (arredores)']},
+ {s:[],o:[1,3,5],b:['Alto do Glória']},
+ {s:[1,2,3,4,5],o:[1,2,3,4,5,6],txt:{s:'coleta diária',o:'coleta diária e também no sábado'},b:['Centro']}
+];
+const LIMITES={
+ 'Centro':'Vale para o quadrante entre a Rua Santa Rosa, a Avenida Inhacorá, a Avenida Santa Cruz e a Rua Teixeira Mendes.',
+ 'Sesc (imediações)':'O lixo seco vai até a Avenida Expedicionário Weber.',
+ 'Jardim Petrópolis':'O lixo orgânico vai até a RS-344.',
+ 'Hospital Vida e Saúde (arredores)':'O lixo orgânico vai até a Avenida Santa Cruz.',
+ 'Camera (arredores)':'O lixo orgânico vai até a Avenida Inhacorá.',
+ 'Polivalente (arredores)':'O lixo orgânico vai até a Rua Sergipe.'
+};
+/* ===== fim do roteiro ===== */
+
+const $=i=>document.getElementById(i);
+const NOME=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+const longo=d=>NOME[d]+(d>0&&d<6?'-feira':'');
+const cap=t=>t[0].toUpperCase()+t.slice(1);
+const junta=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' e '+a.at(-1);
+const plano=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const LUGARES=ROTAS.flatMap(r=>r.b.map(n=>({...r,n,k:plano(n)}))).sort((a,b)=>a.n.localeCompare(b.n,'pt'));
+const hoje=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Sao_Paulo'})).getDay();
+const daqui=d=>(d-hoje+7)%7;
+const quando=d=>daqui(d)===0?'hoje':daqui(d)===1?'amanhã':`${d===6?'no':'na'} ${longo(d)}`;
+const calmo=matchMedia('(prefers-reduced-motion:reduce)'),toque=matchMedia('(pointer:coarse)').matches;
+
+$('seg').insertAdjacentHTML('beforeend',[1,2,3,4,5,6].map(d=>`<button class="dia" type="button" data-d="${d}" style="--d:${d}" aria-label="${longo(d)}"><span class="l">${cap(NOME[d])}</span><span class="c">${cap(NOME[d]).slice(0,3)}</span><span class="pts"><i class="s"></i><i class="o"></i></span></button>`).join(''));
+const dias=[...document.querySelectorAll('.dia')],paineis=[...document.querySelectorAll('.painel')];
+
+let dia=hoje||1,bairro=null;
+const guarda=v=>{try{v?localStorage.setItem('coleta-bairro',v):localStorage.removeItem('coleta-bairro')}catch(e){}};
+const proximo=l=>[...l.s,...l.o].sort((a,b)=>daqui(a)-daqui(b))[0];
+
+/* animações: todas passam por aqui e ficam desligadas para quem pede menos movimento */
+const SUAVE='cubic-bezier(.2,.9,.3,1)';
+const an=(el,q,o)=>el&&!calmo.matches?el.animate(q,{duration:480,easing:SUAVE,fill:'backwards',...o}):null;
+const cascata=(els,dx,espera=0)=>[...els].forEach((e,i)=>an(e,[{opacity:0,transform:`translate(${dx}px,8px) scale(.94)`},{opacity:1,transform:'none'}],{delay:espera+Math.min(i*13,420),duration:420}));
+const joga=(p,espera=0)=>{
+ an(p.querySelector('.tampa'),[{transform:'rotate(0deg)'},{transform:'rotate(-62deg)',offset:.22},{transform:'rotate(-62deg)',offset:.72},{transform:getComputedStyle(p).getPropertyValue('--fim')||'rotate(-24deg)'}],{duration:1150,delay:espera,easing:'ease-in-out'});
+ p.querySelectorAll('.cai').forEach((c,i)=>an(c,[{opacity:0,transform:`translate(${i?10:-6}px,-46px) rotate(${i?50:-60}deg)`},{opacity:1,offset:.25},{opacity:1,transform:'translate(0,26px) rotate(0deg)'}],{duration:480,delay:espera+230+i*190,easing:'cubic-bezier(.5,0,.9,.6)'}));
+ an(p.querySelector('.corpo-bin'),[{transform:'none'},{transform:'scale(1.07,.93)',offset:.4},{transform:'none'}],{duration:320,delay:espera+800});
+};
+let ultPuff=0;
+const fumaca=()=>{const t=performance.now();if(calmo.matches||t-ultPuff<75||Math.abs(v)<1.1)return;ultPuff=t;
+ const e=document.createElement('div'),s=($('seg').clientWidth-8)/6,c=$('cam').clientWidth,px=(x+.5)*s+(lado>0?-c/2-8:c/2-4);
+ e.className='puff';$('via').prepend(e);
+ e.animate([{transform:`translate(${px}px,0) scale(.35)`,opacity:.55},{transform:`translate(${px-lado*16}px,-17px) scale(1.5)`,opacity:0}],{duration:650,easing:'ease-out'}).onfinish=()=>e.remove()};
+
+/* mola: x vai de 0 (segunda) a 5 (sábado) e pode ser interrompida a qualquer momento */
+let x=dia-1,v=0,alvo=x,amort=1,resp=.55,entrando=false,quadro=0,antes=0,lado=1,giro=0;
+const desenha=()=>{
+ const s=$('seg').clientWidth-8,c=$('cam'),passo=s/6;
+ $('cursor').style.transform=`translateX(${(entrando?Math.max(0,x):x)*passo}px) scale(${1+Math.min(.09,Math.abs(v)*.012)},${1-Math.min(.07,Math.abs(v)*.009)})`;
+ c.style.transform=`translateX(${(x+.5)*passo-c.clientWidth/2}px)`;
+ $('carro').setAttribute('transform',(lado<0?'translate(118 0) scale(-1 1) ':'')+`rotate(${Math.max(-5,Math.min(5,-Math.abs(v)*.7))} 24 60) translate(0 ${v?Math.sin(giro/38)*Math.min(1.6,Math.abs(v)*.4):0})`);
+ document.querySelectorAll('.roda').forEach(r=>r.style.transform=`rotate(${giro}deg)`);
+};
+const anda=n=>{const d=n-x;if(Math.abs(d)>.002)lado=Math.sign(d);giro+=Math.abs(d)*420;x=n};
+const passoMola=t=>{
+ let dt=Math.min(.032,(t-antes)/1000||.016);antes=t;
+ const w=2*Math.PI/resp,h=dt/4;let n=x;
+ for(let i=0;i<4;i++){v+=(w*w*(alvo-n)-2*amort*w*v)*h;n+=v*h}
+ anda(n);
+ if(Math.abs(alvo-x)<.001&&Math.abs(v)<.01){x=alvo;v=0;quadro=0;entrando=false;resp=.55;desenha();return}
+ desenha();fumaca();quadro=requestAnimationFrame(passoMola);
+};
+const vai=(d,vel,a=.86)=>{alvo=d-1;amort=a;if(!entrando)resp=.55;if(vel!=null)v=vel;if(calmo.matches){x=alvo;v=0;desenha();return}if(!quadro){antes=performance.now();quadro=requestAnimationFrame(passoMola)}};
+
+const pontos=l=>{$('seg').classList.toggle('mostra',!!l);if(l)dias.forEach(b=>{for(const t of['s','o'])b.querySelector('.'+t).classList.toggle('tem',l[t].includes(+b.dataset.d))})};
+const resumo=l=>{const f=t=>l[t].length?(l.txt?l.txt[t]:junta(l[t].map(d=>NOME[d]))):'dia não informado';return`${l.n}: seco, ${f('s')}; orgânico, ${f('o')}.`};
+const DICA=`${toque?'Toque em':'Passe o mouse em'} um bairro para ver todos os dias dele.`;
+const dica=()=>bairro?`Próxima coleta ${quando(proximo(bairro))}: ${junta(['s','o'].filter(t=>bairro[t].includes(proximo(bairro))).map(t=>t==='s'?'lixo seco':'lixo orgânico'))}.`:!hoje&&dia===1?'Hoje é domingo, sem coleta. A próxima é na segunda-feira.':DICA;
+
+let chave='',diaAntes=dia,origem=null;
+const pinta=()=>{
+ dias.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.d===dia));
+ $('limpa').hidden=!$('q').value&&!bairro;
+ const nova=bairro?bairro.n:String(dia);if(nova===chave)return;
+ const mexe=chave!=='',sentido=Math.sign(dia-diaAntes)*22,caixa=document.querySelector('.paineis'),alt=caixa.offsetHeight;chave=nova;diaAntes=dia;pontos(bairro);
+ $('tit').innerHTML='<span></span>';const tt=$('tit').firstChild;tt.textContent=bairro?bairro.n:(dia===hoje?'Hoje, '+longo(dia):cap(longo(dia)));
+ if(mexe){const f=tt.getBoundingClientRect(),o=origem;
+  /* o nome clicado voa da lista até o título */
+  if(o)an(tt,[{transform:`translate(${o.left+6-f.left}px,${o.top+3-f.top}px) scale(${.54})`,color:o.cor},{transform:'none'}],{duration:620});
+  else an(tt,[{opacity:0,transform:`translateX(${sentido}px)`,filter:'blur(6px)'},{opacity:1,transform:'none',filter:'blur(0)'}]);
+  an($('leg'),[{opacity:0},{opacity:1}],{delay:o?260:60})}
+ origem=null;
+ $('leg').textContent=dica();
+ paineis.forEach(p=>{
+  const t=p.dataset.t;let h;
+  if(bairro){
+   const l=bairro,m=(l.antes||{})[t],lim=LIMITES[l.n],notas=[];
+   if(m)notas.push(t==='s'?`Antes era ${m==='sábado'?'no':'na'} ${m}.`:'A coleta de sexta antes era no sábado.');
+   if(lim&&(l.n==='Centro'||lim.includes(t==='s'?'seco':'orgânico')))notas.push(l.n==='Centro'?lim.replace('Vale para o quadrante e','E'):lim.replace(/O lixo \S+ vai/,'Vai'));
+   h=l[t].length?`<p class="grande">${cap(l.txt?l.txt[t].replace('coleta diária','todos os dias').replace('todos os dias e também no sábado','todos os dias, inclusive sábado'):junta(l[t].map(d=>NOME[d])))}</p><p class="nota">${notas.join(' ')}</p>`
+    :'<p class="grande sem">Dia não informado</p><p class="nota">O roteiro divulgado não traz este dia.</p>';
+   p.classList.toggle('aberto',l[t].includes(proximo(l)));
+  }else{
+   const a=LUGARES.map((l,i)=>[l,i]).filter(([l])=>l[t].includes(dia));
+   h=a.length?`<div class="nomes">${a.map(([l,i])=>`<button type="button" data-i="${i}">${l.n}</button>`).join('')}</div>`:`<p class="vazio">Sem coleta de lixo ${t==='s'?'seco':'orgânico'} neste dia.</p>`;
+   p.classList.toggle('aberto',a.length>0);
+  }
+  p.querySelector('.corpo').innerHTML=h;
+  if(mexe){cascata(p.querySelectorAll('.nomes button'),sentido);const o=t==='o'?90:0;
+   an(p.querySelector('.grande,.vazio'),[{opacity:0,transform:'translateY(22px)',filter:'blur(8px)'},{opacity:1,transform:'none',filter:'blur(0)'}],{duration:620,delay:120+o});
+   an(p.querySelector('.nota'),[{opacity:0},{opacity:1}],{delay:340+o});
+   if(p.classList.contains('aberto'))joga(p,o)}
+ });
+ if(mexe&&caixa.offsetHeight!==alt)an(caixa,[{height:alt+'px'},{height:caixa.offsetHeight+'px'}],{duration:460});
+};
+const verDia=d=>{dia=d;bairro=null;$('q').value='';guarda();pinta()};
+const verBairro=l=>{bairro=l;dia=proximo(l);$('q').value=l.n;guarda(l.n);fecha();vai(dia);pinta()};
+
+/* bairros nos painéis */
+document.querySelector('.paineis').addEventListener('pointerover',e=>{if(e.pointerType!=='mouse'||bairro)return;const b=e.target.closest('[data-i]'),l=b&&LUGARES[b.dataset.i];pontos(l);$('leg').textContent=l?resumo(l):dica()});
+document.querySelector('.paineis').addEventListener('pointerleave',()=>{if(!bairro){pontos();$('leg').textContent=dica()}});
+document.querySelector('.paineis').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b){const q=b.getBoundingClientRect();if(innerWidth>720)origem={left:q.left,top:q.top,cor:getComputedStyle(b.closest('.painel')).getPropertyValue('--k')};verBairro(LUGARES[b.dataset.i]);if(innerWidth<=720)document.querySelector('.busca').scrollIntoView({block:'center',behavior:calmo.matches?'auto':'smooth'})}});
+
+paineis.forEach(p=>p.addEventListener('pointermove',e=>{const q=p.getBoundingClientRect();p.style.setProperty('--mx',e.clientX-q.left+'px');p.style.setProperty('--my',e.clientY-q.top+'px')}));
+
+/* arrastar o seletor: 1:1 com o dedo, com impulso ao soltar */
+const seg=$('seg');let pega=null;
+seg.addEventListener('pointerdown',e=>{if(e.button)return;const r=seg.getBoundingClientRect(),p=(r.width-8)/6,em=(e.clientX-r.left-4)/p;
+ pega={id:e.pointerId,x0:e.clientX,p,off:x-em,sobre:em>=x&&em<=x+1,r,h:[],mexeu:false}});
+addEventListener('pointermove',e=>{if(!pega||e.pointerId!==pega.id||!pega.sobre)return;
+ if(!pega.mexeu){if(Math.abs(e.clientX-pega.x0)<8)return;pega.mexeu=true;seg.setPointerCapture(e.pointerId);entrando=false;resp=.55;cancelAnimationFrame(quadro);quadro=0;v=0}
+ let n=(e.clientX-pega.r.left-4)/pega.p+pega.off;const el=o=>o*.55/(1+.55*o);
+ if(n<0)n=-el(-n)*.4;if(n>5)n=5+el(n-5)*.4;
+ pega.h.push([e.timeStamp,n]);pega.h=pega.h.slice(-5);anda(n);desenha();
+ const d=Math.min(6,Math.max(1,Math.round(x)+1));if(d!==dia||bairro)verDia(d)});
+let arrastou=false;
+const solta=e=>{if(!pega||e.pointerId!==pega.id)return;const g=pega;pega=null;if(!g.mexeu)return;
+ arrastou=true;setTimeout(()=>arrastou=false);
+ const a=g.h[0],b=g.h.at(-1),vel=b[0]>a[0]?(b[1]-a[1])/(b[0]-a[0])*1000:0;
+ const d=Math.min(6,Math.max(1,Math.round(x+vel*.099)+1));verDia(d);vai(d,vel,.8)};
+addEventListener('pointerup',solta);addEventListener('pointercancel',solta);
+seg.addEventListener('click',e=>{const b=e.target.closest('.dia');if(!b||arrastou)return;verDia(+b.dataset.d);vai(dia)});
+
+/* busca */
+let ops=[],sel=0;
+const fecha=()=>{$('sug').hidden=true;$('q').setAttribute('aria-expanded','false');$('q').removeAttribute('aria-activedescendant')};
+const marca=()=>{[...$('sug').children].forEach((li,i)=>li.setAttribute('aria-selected',!!ops.length&&i===sel));if(ops.length)$('q').setAttribute('aria-activedescendant','op'+sel)};
+const abre=()=>{const q=plano($('q').value);$('limpa').hidden=!$('q').value&&!bairro;if(!q)return fecha();
+ ops=LUGARES.filter(l=>l.k.includes(q)).sort((a,b)=>b.k.startsWith(q)-a.k.startsWith(q)).slice(0,6);sel=0;
+ $('sug').innerHTML=ops.length?ops.map((l,i)=>`<li role="option" id="op${i}" data-i="${i}">${l.n}</li>`).join(''):'<li class="nada">Nenhum bairro com esse nome no roteiro. Confira a grafia ou procure um bairro vizinho.</li>';
+ $('sug').hidden=false;$('q').setAttribute('aria-expanded','true');marca()};
+$('q').addEventListener('input',abre);
+$('q').addEventListener('focus',()=>$('q').select());
+$('q').addEventListener('blur',fecha);
+$('q').addEventListener('keydown',e=>{if($('sug').hidden)return;
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(ops.length){sel=(sel+(e.key==='ArrowDown'?1:-1)+ops.length)%ops.length;marca()}}
+ if(e.key==='Enter'&&ops[sel]){verBairro(ops[sel]);$('q').blur()}
+ if(e.key==='Escape')fecha()});
+$('sug').addEventListener('pointerdown',e=>e.preventDefault());
+$('sug').addEventListener('pointerover',e=>{const li=e.target.closest('[data-i]');if(li){sel=+li.dataset.i;marca()}});
+$('sug').addEventListener('click',e=>{const li=e.target.closest('[data-i]');if(li){verBairro(ops[li.dataset.i]);$('q').blur()}});
+$('limpa').addEventListener('click',()=>{fecha();const d=hoje||1;verDia(d);vai(d);$('q').focus()});
+
+try{const l=LUGARES.find(l=>l.n===localStorage.getItem('coleta-bairro'));if(l){bairro=l;dia=proximo(l);x=alvo=dia-1;$('q').value=l.n}}catch(e){}
+pinta();
+
+/* entrada: título, busca e painéis sobem; o caminhão chega de fora da tela */
+if(!calmo.matches){
+ const h=document.querySelector('h1');h.innerHTML=h.textContent.split(' ').map(p=>`<span>${p}</span>`).join(' ');
+ [...h.children].forEach((e,i)=>an(e,[{opacity:0,transform:'translateY(26px)',filter:'blur(10px)'},{opacity:1,transform:'none',filter:'blur(0)'}],{delay:80+i*60,duration:760}));
+ const sobe=(e,d,y=24)=>an(e,[{opacity:0,transform:`translateY(${y}px)`},{opacity:1,transform:'none'}],{delay:d,duration:720});
+ an(document.querySelector('.gari'),[{transform:'translateY(-46px)'},{transform:'none',offset:.5},{transform:'translateY(-9px)',offset:.7},{transform:'none'}],{duration:900,delay:150});
+ an(document.querySelector('.brasao'),[{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'none'}],{duration:800});
+ sobe(document.querySelector('.busca'),420,16);sobe(seg,520,16);sobe(document.querySelector('.tit'),640,16);
+ paineis.forEach((p,i)=>{sobe(p,720+i*110,44);cascata(p.querySelectorAll('.nomes button'),0,900+i*110);if(p.classList.contains('aberto'))joga(p,1250+i*160)});
+ const r=seg.getBoundingClientRect();x=-(r.left+90)/((r.width-8)/6)-.5;lado=1;entrando=true;resp=1.25;amort=1;
+ setTimeout(()=>{if(!quadro&&entrando){antes=performance.now();quadro=requestAnimationFrame(passoMola)}},480);
+}
+const ro=new ResizeObserver(desenha);ro.observe(seg);
+}
+</script>
+</body>
+</html>
